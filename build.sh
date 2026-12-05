@@ -102,7 +102,7 @@ ENGINE_ARGS=()
 [[ "$ENGINE" == podman ]] && ENGINE_ARGS+=(--security-opt label=disable)
 
 # DOCKER_BUILDKIT is a no-op under podman and required under older docker.
-DOCKER_BUILDKIT=1 "$ENGINE" build "${ENGINE_ARGS[@]}" "${SECRET_ARGS[@]}" \
+DOCKER_BUILDKIT=1 "$ENGINE" build ${ENGINE_ARGS[@]+"${ENGINE_ARGS[@]}"} ${SECRET_ARGS[@]+"${SECRET_ARGS[@]}"} \
     --build-arg "ROUTELM_URL=$ROUTELM_URL" --target "$TARGET" -t "$IMAGE_NAME" "$(dirname "$0")"
 
 echo
